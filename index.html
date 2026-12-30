@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yasoo Ahmed — Photographer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#05070d; --card:rgba(13,19,33,.72); --accent-1:#00f0ff; --accent-2:#a855f7; --accent-3:#ff2e97; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { min-height:100vh; background-color:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans','Cairo',sans-serif; display:flex; justify-content:center; padding:42px 16px 60px; position:relative; overflow-x:hidden; }
+    #particles { position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+    .orb { position:fixed; border-radius:50%; filter:blur(90px); opacity:.42; pointer-events:none; z-index:0; animation:moveOrb 10s ease-in-out infinite alternate; }
+    .orb.one { width:300px; height:300px; background:var(--accent-1); top:-80px; left:-80px; }
+    .orb.two { width:320px; height:320px; background:var(--accent-2); bottom:-90px; right:-80px; animation-delay:-3.5s; }
+    .orb.three { width:240px; height:240px; background:var(--accent-3); top:40%; left:55%; opacity:.25; animation-delay:-6s; }
+    @keyframes moveOrb { 0%{transform:translate(0,0) scale(1)} 50%{transform:translate(45px,35px) scale(1.18)} 100%{transform:translate(-25px,60px) scale(.95)} }
+    .corner { position:fixed; width:32px; height:32px; border-color:var(--accent-1); border-style:solid; pointer-events:none; z-index:5; opacity:.75; animation:pulseCorner 2.6s ease-in-out infinite; }
+    @keyframes pulseCorner { 0%,100%{opacity:.45;transform:scale(1)} 50%{opacity:1;transform:scale(1.06)} }
+    .corner.tl{top:14px;left:14px;border-width:2px 0 0 2px;border-top-left-radius:6px}
+    .corner.tr{top:14px;right:14px;border-width:2px 2px 0 0;border-top-right-radius:6px}
+    .corner.bl{bottom:14px;left:14px;border-width:0 0 2px 2px;border-bottom-left-radius:6px}
+    .corner.br{bottom:14px;right:14px;border-width:0 2px 2px 0;border-bottom-right-radius:6px}
+    .container { width:100%; max-width:440px; text-align:center; position:relative; z-index:2; }
+    .cam-hud { display:inline-flex; align-items:center; gap:8px; font-size:11px; letter-spacing:2px; color:#cbd5e1; background:rgba(15,23,42,.7); border:1px solid rgba(255,255,255,.12); padding:5px 14px; border-radius:999px; margin-bottom:20px; backdrop-filter:blur(8px); direction:ltr; }
+    .rec-dot { width:8px; height:8px; border-radius:50%; background:#ff2e55; box-shadow:0 0 10px #ff2e55; animation:blinkRec 1.2s ease-in-out infinite; }
+    @keyframes blinkRec { 0%,100%{opacity:1} 50%{opacity:.2} }
+    .lens-ring { position:relative; width:84px; height:84px; margin:0 auto 18px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+    .lens-ring::before { content:""; position:absolute; inset:0; border-radius:50%; padding:3px; background:conic-gradient(from 0deg,var(--accent-1),var(--accent-2),var(--accent-3),var(--accent-1)); -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); -webkit-mask-composite:xor; mask-composite:exclude; animation:spinRing 3.5s linear infinite; }
+    .lens-inner { width:70px; height:70px; border-radius:50%; background:rgba(10,14,26,.9); display:flex; align-items:center; justify-content:center; color:var(--accent-1); box-shadow:inset 0 0 18px rgba(0,240,255,.2); }
+    .lens-inner svg { animation:spinRing 12s linear infinite reverse; }
+    @keyframes spinRing { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+    h1 { font-size:36px; font-weight:800; letter-spacing:-.5px; margin-bottom:8px; direction:ltr; color:#fff; }
+    .bio { color:#cbd5e1; font-size:14px; line-height:1.65; margin:0 auto 14px; max-width:370px; direction:ltr; }
+    .showcase-wrap { margin:0 auto 18px; max-width:320px; display:none; }
+    .showcase-wrap img { width:100%; border-radius:14px; border:1px solid rgba(0,240,255,.35); display:block; object-fit:cover; box-shadow:0 10px 30px rgba(0,0,0,.5); }
+    .section-ar { color:#e2e8f0; font-family:'Cairo',sans-serif; font-size:13px; margin:20px 0 18px; display:flex; align-items:center; justify-content:center; gap:10px; }
+    .section-ar::before,.section-ar::after { content:""; height:1px; width:48px; background:linear-gradient(90deg,transparent,var(--accent-1),transparent); }
+    .cards { display:flex; flex-direction:column; gap:14px; direction:ltr; }
+    .card { position:relative; overflow:hidden; background:var(--card); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid rgba(0,240,255,.25); border-radius:16px; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease; }
+    .card::after { content:""; position:absolute; top:0; left:-130%; width:60%; height:100%; background:linear-gradient(120deg,transparent,rgba(255,255,255,.14),transparent); transform:skewX(-22deg); animation:autoShimmer 4.5s ease-in-out infinite; pointer-events:none; }
+    .card:nth-child(2)::after{animation-delay:.7s}.card:nth-child(3)::after{animation-delay:1.4s}.card:nth-child(4)::after{animation-delay:2.1s}.card:nth-child(5)::after{animation-delay:2.8s}
+    @keyframes autoShimmer { 0%,60%{left:-130%} 100%{left:150%} }
+    .card:hover { border-color:var(--accent-1); transform:translateY(-3px) scale(1.015); box-shadow:0 0 22px rgba(0,240,255,.24),0 0 12px rgba(168,85,247,.18); }
+    .icon-btn { width:42px; height:42px; border-radius:12px; border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.05); color:var(--accent-1); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; text-decoration:none; flex-shrink:0; transition:transform .18s ease,background .2s ease,box-shadow .2s ease; }
+    .icon-btn:hover { background:rgba(0,240,255,.2); box-shadow:0 0 14px rgba(0,240,255,.4); transform:scale(1.06); }
+    .icon-btn:active { transform:scale(.92); }
+    .icon-btn.action { background:linear-gradient(135deg,rgba(0,240,255,.22),rgba(168,85,247,.26)); border-color:rgba(0,240,255,.45); color:#fff; }
+    .card-info { flex:1; text-align:right; min-width:0; }
+    .card-title { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--accent-1); font-weight:700; margin-bottom:3px; }
+    .card-value { font-size:16px; font-weight:700; color:var(--text); word-break:break-word; }
+    .footer-name { margin-top:32px; font-size:11px; letter-spacing:3.5px; color:rgba(203,213,225,.7); text-transform:uppercase; }
+    .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px); background:linear-gradient(90deg,var(--accent-1),var(--accent-2),var(--accent-3)); color:#05070d; font-family:'Cairo',sans-serif; font-weight:700; font-size:13px; padding:9px 22px; border-radius:999px; opacity:0; pointer-events:none; box-shadow:0 8px 28px rgba(0,240,255,.4); transition:opacity .2s ease,transform .2s ease; z-index:30; }
+    .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+  <div class="orb one"></div><div class="orb two"></div><div class="orb three"></div>
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <main class="container">
+    <div class="cam-hud"><span class="rec-dot"></span><span>REC • PHOTOGRAPHY • 4K</span></div>
+    <div class="lens-ring" aria-hidden="true"><div class="lens-inner">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle><line x1="14.31" y1="8" x2="20.05" y2="17.94"></line><line x1="9.69" y1="8" x2="21.17" y2="8"></line><line x1="7.38" y1="12" x2="13.12" y2="2.06"></line><line x1="9.69" y1="16" x2="3.95" y2="6.06"></line><line x1="14.31" y1="16" x2="2.83" y2="16"></line><line x1="16.62" y1="12" x2="10.88" y2="21.94"></line>
+      </svg>
+    </div></div>
+    <h1>Yasoo Ahmed</h1>
+    <p class="bio">.Professional Photographer — Capturing stories, light, and timeless moments</p>
+    <div class="showcase-wrap"><img src="" alt="Yasoo Ahmed Photography" /></div>
+    <div class="section-ar">للتواصل المباشر</div>
+    <div class="cards">
+      <div class="card">
+        <button class="icon-btn" type="button" title="نسخ الرقم" onclick="copyText('01224502440')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+        <div class="card-info"><div class="card-title">WHATSAPP — PRIMARY</div><div class="card-value">01224502440</div></div>
+        <a class="icon-btn action" href="https://wa.me/201224502440" target="_blank" rel="noopener noreferrer" title="فتح واتساب"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></a>
+      </div>
+      <div class="card">
+        <button class="icon-btn" type="button" title="نسخ الرقم" onclick="copyText('01551885205')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+        <div class="card-info"><div class="card-title">WHATSAPP — SECONDARY</div><div class="card-value">01551885205</div></div>
+        <a class="icon-btn action" href="https://wa.me/201551885205" target="_blank" rel="noopener noreferrer" title="فتح واتساب"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></a>
+      </div>
+      <div class="card">
+        <button class="icon-btn" type="button" title="نسخ الاسم" onclick="copyText('Yassin Ben Ahmed')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+        <div class="card-info"><div class="card-title">FACEBOOK</div><div class="card-value">Yassin Ben Ahmed</div></div>
+        <a class="icon-btn action" href="https://www.facebook.com/search/top/?q=Yassin%20Ben%20Ahmed" target="_blank" rel="noopener noreferrer" title="البحث على فيسبوك"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+      </div>
+      <div class="card">
+        <button class="icon-btn" type="button" title="نسخ الحساب" onclick="copyText('@userr___yasoo')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+        <div class="card-info"><div class="card-title">INSTAGRAM</div><div class="card-value">@userr___yasoo</div></div>
+        <a class="icon-btn action" href="https://instagram.com/userr___yasoo" target="_blank" rel="noopener noreferrer" title="فتح إنستغرام"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+      </div>
+      <div class="card">
+        <button class="icon-btn" type="button" title="نسخ الحساب" onclick="copyText('@yasoo_a7med')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+        <div class="card-info"><div class="card-title">TIKTOK</div><div class="card-value">@yasoo_a7med</div></div>
+        <a class="icon-btn action" href="https://www.tiktok.com/@yasoo_a7med" target="_blank" rel="noopener noreferrer" title="فتح تيك توك"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg></a>
+      </div>
+    </div>
+    <div class="footer-name">YASOO AHMED</div>
+  </main>
+  <div class="toast" id="toast">تم النسخ</div>
+  <script>
+    function copyText(text) {
+      const toast = document.getElementById('toast');
+      const showToast = () => {
+        toast.textContent = 'تم النسخ: ' + text;
+        toast.classList.add('show');
+        clearTimeout(window.toastTimer);
+        window.toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(showToast).catch(() => fallbackCopy(text, showToast));
+      } else {
+        fallbackCopy(text, showToast);
+      }
+    }
+    function fallbackCopy(text, done) {
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      try { document.execCommand('copy'); done(); }
+      finally { field.remove(); }
+    }
+
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let width, height, particles = [];
+    const mouse = { x:null, y:null, radius:110 };
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      const count = Math.min(Math.floor((width * height) / 14000), 75);
+      particles = Array.from({length:count}, () => ({
+        x:Math.random()*width, y:Math.random()*height,
+        vx:(Math.random()-.5)*.9, vy:(Math.random()-.5)*.9,
+        r:Math.random()*2+1
+      }));
+    }
+    window.addEventListener('resize', resize);
+    window.addEventListener('mousemove', e => { mouse.x=e.clientX; mouse.y=e.clientY; });
+    window.addEventListener('touchmove', e => {
+      if (e.touches.length) { mouse.x=e.touches[0].clientX; mouse.y=e.touches[0].clientY; }
+    }, {passive:true});
+    window.addEventListener('mouseout', () => { mouse.x=null; mouse.y=null; });
+    function animate() {
+      ctx.clearRect(0,0,width,height);
+      for (let i=0;i<particles.length;i++) {
+        const p=particles[i];
+        p.x+=p.vx; p.y+=p.vy;
+        if(p.x<0||p.x>width)p.vx*=-1;
+        if(p.y<0||p.y>height)p.vy*=-1;
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle=i%2===0?'rgba(0,240,255,.85)':'rgba(168,85,247,.85)';
+        ctx.fill();
+        for(let j=i+1;j<particles.length;j++) {
+          const p2=particles[j], dx=p.x-p2.x, dy=p.y-p2.y, dist=Math.hypot(dx,dy);
+          if(dist<110) {
+            ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(p2.x,p2.y);
+            ctx.strokeStyle=`rgba(0,240,255,${(1-dist/110)*.25})`;
+            ctx.lineWidth=.8; ctx.stroke();
+          }
+        }
+        if(mouse.x!==null&&mouse.y!==null) {
+          const mdx=p.x-mouse.x, mdy=p.y-mouse.y, mdist=Math.hypot(mdx,mdy);
+          if(mdist<mouse.radius) {
+            ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(mouse.x,mouse.y);
+            ctx.strokeStyle=`rgba(255,46,151,${(1-mdist/mouse.radius)*.45})`;
+            ctx.lineWidth=1; ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+    resize();
+    animate();
+  </script>
+</body>
+</html>
